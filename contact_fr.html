@@ -177,16 +177,20 @@
       }
     });
 
+
     const switcher = document.getElementById("lang-switcher");
     switcher.addEventListener("change", function(){
+      localStorage.setItem("portfolioLang", this.value);
+    
       if(this.value === "en"){
-         window.location.href = "contact.html";
+        window.location.href = "contact.html";
       }
       else if(this.value === "fr"){
         window.location.href = "contact_fr.html";
       }
       else if(this.value === "sw"){
-        window.location.href = "contact_sw.html";
+        window.location.href =
+        "contact_sw.html";
       }
     });
   </script>
