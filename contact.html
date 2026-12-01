@@ -113,24 +113,24 @@
     </div>
     <form class="consultation-form" action="https://formsubmit.co/theocrate@outlook.fr" method="POST">
       <div class="form-group">
-        <label for="fullname">Full Name</label>
+        <label for="fullname" type="text" id="fullname" name="fullname" required>Full Name</label>
         <input type="text" id="fullname" required>
       </div>
 
       <div class="form-group">
         <label for="email">Email Address</label>
-        <input type="email" id="email" required>
+        <input type="email" id="email" name="email" required>
       </div>
 
       <div class="form-group">
         <label for="phone">Phone Number (Optional)</label>
-        <input type="tel" id="phone">
+        <input type="tel" id="phone" name="phone">
       </div>
 
       <div class="form-group">
         <label for="service">Service Requested</label>
 
-        <select id="service">
+        <select id="service" name="service" required>
           <option>Web Development</option>
           <option>Database Design & Analysis</option>
           <option>Network Design & Administration</option>
@@ -143,16 +143,14 @@
 
       <div class="form-group">
         <label for="organization">Organization / Business</label>
-        <input type="text" id="organization">
+        <input type="text" id="organization" name="organization">
       </div>
 
       <div class="form-group">
         <label for="message">Describe Your Needs</label>
-        <textarea
-          id="message"
-          rows="8"
+        <textarea id="message" name="message" rows="8" 
           placeholder="Tell me about your project, challenge, or service request..."
-          required></textarea>
+          required></textarean>
       </div>
 
       <button type="submit" class="submit-btn">Request Consultation</button>
@@ -160,31 +158,23 @@
     </form>
 
   </div>
-
-  <!-- <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const browserLang = navigator.language.slice(0,2);
-      const currentPage = window.location.pathname;
-      if(browserLang === "fr" && !currentPage.includes("contact_fr.html")){
-            window.location.href = "contact_fr.html";
-      }
-      else if(browserLang === "sw" && !currentPage.includes("contact_sw.html")){
-        window.location.href = "contact_sw.html";
-      }
-    });
-  </script> -->
+  
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const lang = localStorage.getItem("portfolioLang") || "en";
-      if(lang === "fr"){
-        window.location.href = "contact_fr.html";
-      }
-      else if(lang === "sw"){
-        window.location.href = "contact_sw.html";
+      const page = window.location.pathname;
+      const pages = {
+        en: "contact.html",
+        fr: "contact_fr.html",
+        sw: "contact_sw.html"
+      };
+
+      const target = pages[lang];
+      if(!page.endsWith(target)){
+        window.location.href =target;
       }
     });
-  </script>
-  <script>
+
     const switcher = document.getElementById("lang-switcher");
     switcher.addEventListener("change", function(){
       if(this.value === "en"){
