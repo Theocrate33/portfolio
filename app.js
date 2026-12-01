@@ -71,6 +71,7 @@ document.querySelectorAll('.port-sect-l button').forEach(btn => {
 // Language switcher
 document.getElementById('lang-switcher').addEventListener('change', function() {
   currenctLang = this.value;
+  localStorage.setItem("portfolioLang", currenctLang);
   // Reload active section if one is selected
   const activeSection = document.querySelector('.port-sect-l button.active')?.dataset.section;
   if (activeSection) {
