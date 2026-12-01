@@ -164,6 +164,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const lang = localStorage.getItem("portfolioLang") || "en";
+      document.getElementById("lang-switcher").value = lang;
       const page = window.location.pathname;
       const pages = {
         en: "contact.html",
@@ -172,27 +173,24 @@
       };
 
       const target = pages[lang];
-      if(!page.endsWith(target)){
-        window.location.href =target;
+      if (!page.endsWith(target)) {
+        window.location.href = target;
       }
     });
 
-
-    const switcher = document.getElementById("lang-switcher");
+    const switcher =  document.getElementById("lang-switcher");
     switcher.addEventListener("change", function(){
       localStorage.setItem("portfolioLang", this.value);
-    
-      if(this.value === "en"){
-        window.location.href = "contact.html";
-      }
-      else if(this.value === "fr"){
-        window.location.href = "contact_fr.html";
-      }
-      else if(this.value === "sw"){
-        window.location.href =
-        "contact_sw.html";
-      }
+
+      const pages = {
+        en: "contact.html",
+        fr: "contact_fr.html",
+        sw: "contact_sw.html"
+      };
+
+      window.location.href =  pages[this.value];
     });
+
   </script>
 </body>
 </html>
