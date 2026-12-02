@@ -17,7 +17,7 @@ function loadSection(section) {
   const filepath = translations[currenctLang][section];
   console.log('Loading:', filepath); // Debugging
 
-  fetch(filepath + '?v=' + Date.now()) // THEO: in production reemove "+ '?v=' + Date.now()" THIS IS FOR CACHE BUSTING FOR LOCAL TESTING ONLY
+  fetch(filepath + /*'?v=' +*/ Date.now()) // THEO: in production reemove "+ '?v=' + Date.now()" THIS IS FOR CACHE BUSTING FOR LOCAL TESTING ONLY
     .then(response => {
       if(!response.ok) throw new Error('File not found: ' + filepath);
       return response.text()
