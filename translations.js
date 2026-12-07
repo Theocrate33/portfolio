@@ -33,3 +33,54 @@ const translations = {
     resume: 'content/sw/resume.html',
   }
 };
+
+const uiTranslations = {
+  en: {
+    menuBtn: "☰Menu",
+    tagline: "Faith • Technology • Impact",
+    switchLang: "Switch Languages: \u00A0",
+    sidebarTitle: "My Portfolio",
+    sidebarHint: "Click on a Section to open it",
+    navHome: "Home",
+    navBio: "About Me",
+    navSkills: "Skills & Competences",
+    navWorksamp: "Projects & Work Samples",
+    navStudies: "Case Studies",
+    navCertificates: "Certifications",
+    navFaithTech: "Faith and Technology",
+    navReflect: "Reflection Journal",
+    navResume: "Resume"
+  },
+  fr: {
+    menuBtn: "☰Menu",
+    tagline: "Foi • Technologie • Impact",
+    switchLang: "Changer de langue : \u00A0",
+    sidebarTitle: "Mon Portfolio",
+    sidebarHint: "Cliquez sur une section pour l'ouvrir",
+    navHome: "Accueil",
+    navBio: "À-propos de Moi",
+    navSkills: "Compétences & Aptitudes",
+    navWorksamp: "Projets & Réalisations",
+    navStudies: "Cas Pratiques",
+    navCertificates: "Certifications",
+    navFaithTech: "Foi et Technologie",
+    navReflect: "Journal de réflexion",
+    navResume: "CV"
+  },
+  sw: {
+    menuBtn: "☰Menyu",
+    tagline: "Imani • Teknolojia • Matokeo",
+    switchLang: "Badilisha Lugha: \u00A0",
+    sidebarTitle: "Kazi Zangu",
+    sidebarHint: "Bofya sehemu ili kuifungua",
+    navHome: "Nyumbani",
+    navBio: "Kunihusu",
+    navSkills: "Ujuzi na Uwezo",
+    navWorksamp: "Miradi na Sampuli za Kazi",
+    navStudies: "Mazoezi ya Vitendo",
+    navCertificates: "Vyeti",
+    navFaithTech: "Imani na Teknolojia",
+    navReflect: "Jarida la Tafakari",
+    navResume: "Wasifu (CV)"
+  }
+};

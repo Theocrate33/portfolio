@@ -1,12 +1,44 @@
 let currenctLang = 'en';
 
+// Function to translate static INDEX TEMPLATE elements
+function translateTemplate(lang) {
+  const dictionary = uiTranslations[lang] || uiTranslations['en'];
+  document.documentElement.lang = lang; // Updates <html lang="...">
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dictionary[key]) {
+      el.textContent = dictionary[key];
+    }
+  });
+}
+
 // Detect browser language on load
+// window.addEventListener('DOMContentLoaded', () => {
+//   const ulang = navigator.language.slice(0,2); 
+//   if (translations[ulang]) {
+//     currenctLang = ulang;
+//     document.getElementById('lang-switcher').value = ulang;
+//   }
+//   const defaulSection = document.getElementById('defaultOpen');
+//   defaulSection.classList.add('active');
+//   loadSection(defaulSection.dataset.section);
+// });
+
+// Detect saved or browser language on load
 window.addEventListener('DOMContentLoaded', () => {
-  const ulang = navigator.language.slice(0,2); // e.g. "fr"
-  if (translations[ulang]) {
-    currenctLang = ulang;
-    document.getElementById('lang-switcher').value = ulang;
+  const savedLang = localStorage.getItem("portfolioLang");
+  const browserLang = navigator.language.slice(0, 2); // e.g. "fr"
+  const initialLang = savedLang || browserLang;
+
+  if (translations[initialLang]) {
+    currenctLang = initialLang;
+    document.getElementById('lang-switcher').value = initialLang;
   }
+
+  // Translate the static template immediately
+  translateTemplate(currenctLang);
+
   const defaulSection = document.getElementById('defaultOpen');
   defaulSection.classList.add('active');
   loadSection(defaulSection.dataset.section);
@@ -69,9 +101,27 @@ document.querySelectorAll('.port-sect-l button').forEach(btn => {
 });
 
 // Language switcher
+// document.getElementById('lang-switcher').addEventListener('change', function() {
+//   currenctLang = this.value;
+//   localStorage.setItem("portfolioLang", currenctLang);
+//   // Reload active section if one is selected
+//   const activeSection = document.querySelector('.port-sect-l button.active')?.dataset.section;
+//   if (activeSection) {
+//     loadSection(activeSection);
+//   } else {
+//     const defaulSection = document.getElementById('defaultOpen').dataset.section;
+//     loadSection(defaulSection);
+//   }
+// });
+
+// Language switcher
 document.getElementById('lang-switcher').addEventListener('change', function() {
   currenctLang = this.value;
   localStorage.setItem("portfolioLang", currenctLang);
+
+  // Translate the static template when switching languages
+  translateTemplate(currenctLang);
+
   // Reload active section if one is selected
   const activeSection = document.querySelector('.port-sect-l button.active')?.dataset.section;
   if (activeSection) {

@@ -32,7 +32,7 @@
 </head>
 <body>
   <header>
-    <button id="menu-toggle" aria-label="Open Menu">
+    <button id="menu-toggle" aria-label="Open Menu" data-i18n="menuBtn">
       ☰Menu
     </button>
     <!-- Logo -->
@@ -42,18 +42,18 @@
       </a>
       <div class="logo-text">
         <h1>Théocrate Kashindi</h1>
-        <small>Faith • Technology • Impact</small>
+        <small data-i18n="tagline">Faith • Technology • Impact</small>
       </div>
     </div>
     <!-- Languages -->
-     <div class="header-language">
-      <span id="switch_lang_label">Switch Languages: &nbsp;</span>
+    <div class="header-language">
+      <span id="switch_lang_label" data-i18n="switchLang">Switch Languages: &nbsp;</span>
       <select name="language-swicher" id="lang-switcher">
         <option value="en">English</option>
-        <option value="fr">French</option>
+        <option value="fr">Français</option>
         <option value="sw">Kiswahili</option>
       </select>
-     </div>
+    </div>
     <!-- Social Links -->
     <div class="header-socials">
       <a href="https://www.linkedin.com/in/chondjo-theocrate-kashindi-771621339/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3B4ezXEPC1Sd6KUH6CvvCEsw%3D%3D/" target="_blank" rel="noopener noreferrer">
@@ -67,16 +67,17 @@
   <div id="overlay"></div>
   <section class="portfolio-layout">
     <aside class="port-sect-l" id="port-sect-side-l">
-      <h2 style="color: #fff;">My Portfolio</h2><i style="font-size: 10px;">Click on a Section to open it</i>
-      <button data-section="home" class="folio-l" onclick="opn_l(event, 'home');" id="defaultOpen">Home</button>
-  	  <button data-section="bio" class="folio-l" onclick="opn_l(event, 'bio');">About Me</button>
-  	  <button data-section="skills" class="folio-l" onclick="opn_l(event, 'skills');">Skills & Competences</button>
-  	  <button data-section="worksamp" class="folio-l" id="worksBtn" onclick="opn_l(event, 'worksamp');">Projects & Work Samples</button>
-  	  <button data-section="studies" class="folio-l" onclick="opn_l(event, 'studies');">Case Studies</button>
-  	  <button data-section="certificates" class="folio-l" onclick="opn_l(event, 'certificates');">Certifications</button>
-  	  <button data-section="faithTech" class="folio-l" onclick="opn_l(event, 'faithTech');">Faith and Technology</button>
-  	  <button data-section="reflect" class="folio-l" onclick="opn_l(event, 'reflect');">Reflection Journal</button>
-      <button data-section="resume" class="folio-l" onclick="opn_l(event, 'resume');">Resume</button>
+      <h2 style="color: #fff;" data-i18n="sidebarTitle">My Portfolio</h2>
+      <i style="font-size: 10px;" data-i18n="sidebarHint">Click on a Section to open it</i>
+      <button data-section="home" data-i18n="navHome" class="folio-l" id="defaultOpen">Home</button>
+      <button data-section="bio" data-i18n="navBio" class="folio-l">About Me</button>
+      <button data-section="skills" data-i18n="navSkills" class="folio-l">Skills & Competences</button>
+      <button data-section="worksamp" data-i18n="navWorksamp" class="folio-l" id="worksBtn">Projects & Work Samples</button>
+      <button data-section="studies" data-i18n="navStudies" class="folio-l">Case Studies</button>
+      <button data-section="certificates" data-i18n="navCertificates" class="folio-l">Certifications</button>
+      <button data-section="faithTech" data-i18n="navFaithTech" class="folio-l">Faith and Technology</button>
+      <button data-section="reflect" data-i18n="navReflect" class="folio-l">Reflection Journal</button>
+      <button data-section="resume" data-i18n="navResume" class="folio-l">Resume</button>
     </aside>
     
     <main  class="folio_window" id="main-content">
