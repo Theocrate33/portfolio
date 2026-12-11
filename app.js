@@ -13,17 +13,6 @@ function translateTemplate(lang) {
   });
 }
 
-// Detect browser language on load
-// window.addEventListener('DOMContentLoaded', () => {
-//   const ulang = navigator.language.slice(0,2); 
-//   if (translations[ulang]) {
-//     currenctLang = ulang;
-//     document.getElementById('lang-switcher').value = ulang;
-//   }
-//   const defaulSection = document.getElementById('defaultOpen');
-//   defaulSection.classList.add('active');
-//   loadSection(defaulSection.dataset.section);
-// });
 
 // Detect saved or browser language on load
 window.addEventListener('DOMContentLoaded', () => {
@@ -99,20 +88,6 @@ document.querySelectorAll('.port-sect-l button').forEach(btn => {
     loadSection(section);
   });
 });
-
-// Language switcher
-// document.getElementById('lang-switcher').addEventListener('change', function() {
-//   currenctLang = this.value;
-//   localStorage.setItem("portfolioLang", currenctLang);
-//   // Reload active section if one is selected
-//   const activeSection = document.querySelector('.port-sect-l button.active')?.dataset.section;
-//   if (activeSection) {
-//     loadSection(activeSection);
-//   } else {
-//     const defaulSection = document.getElementById('defaultOpen').dataset.section;
-//     loadSection(defaulSection);
-//   }
-// });
 
 // Language switcher
 document.getElementById('lang-switcher').addEventListener('change', function() {
